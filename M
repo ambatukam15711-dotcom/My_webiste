@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samsung Galaxy - Daftar Harga 2026</title>
+    <style>
+        /* === GLOBAL STYLE ONE UI === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Samsung Sans', 'Roboto', sans-serif;
+            background: #f7f7f9;
+            color: #1c1c1e;
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+
+        body.dark {
+            background: #121212;
+            color: #e4e4e4;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        /* === HEADER ONE UI === */
+        .header {
+            background: white;
+            border-radius: 24px;
+            padding: 20px 16px 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        body.dark .header {
+            background: #1e1e1e;
+            box-shadow: 0 2px 12px rgba(255,255,255,0.02);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo .samsung {
+            background: linear-gradient(135deg, #1428a0, #3b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        body.dark .logo .samsung {
+            background: linear-gradient(135deg, #5b8af7, #a0bffc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .theme-toggle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f0f0f5;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        body.dark .theme-toggle {
+            background: #2c2c2e;
+        }
+
+        .theme-toggle:active {
+            transform: scale(0.92);
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: #f0f0f5;
+            border-radius: 16px;
+            padding: 10px 14px;
+            gap: 8px;
+        }
+
+        body.dark .search-box {
+            background: #2c2c2e;
+        }
+
+        .search-box input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            font-size: 15px;
+            outline: none;
+            color: inherit;
+            font-family: inherit;
+        }
+
+        .search-box input::placeholder {
+            color: #999;
+        }
+
+        body.dark .search-box input::placeholder {
+            color: #777;
+        }
+
+        /* === FILTER CHIPS === */
+        .filter-chips {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            margin-bottom: 20px;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .filter-chips::-webkit-scrollbar {
+            display: none;
+        }
+
+        .chip {
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1.5px solid #e0e0e0;
+            background: white;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            color: inherit;
+        }
+
+        body.dark .chip {
+            background: #1e1e1e;
+            border-color: #3a3a3c;
+        }
+
+        .chip.active {
+            background: #1428a0;
+            color: white;
+            border-color: #1428a0;
+        }
+
+        body.dark .chip.active {
+            background: #3b5cf6;
+            border-color: #3b5cf6;
+        }
+
+        .chip:active {
+            transform: scale(0.96);
+        }
+
+        /* === STATS BAR === */
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            font-size: 13px;
+            color: #888;
+        }
+
+        body.dark .stats-bar {
+            color: #aaa;
+        }
+
+        .sort-btn {
+            background: none;
+            border: none;
+            font-size: 13px;
+            color: #1428a0;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        body.dark .sort-btn {
+            color: #7ba0ff;
+        }
+
+        /* === PRODUCT CARD ONE UI === */
+        .product-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: 0 1px 8px rgba(0,0,0,0.03);
+            transition: all 0.25s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body.dark .product-card {
+            background: #1e1e1e;
+            box-shadow: 0 1px 8px rgba(255,255,255,0.01);
+        }
+
+        .product-card:active {
+            transform: scale(0.985);
+        }
+
+        .product-card:hover {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        body.dark .product-card:hover {
+            box-shadow: 0 4px 20px rgba(255,255,255,0.04);
+        }
+
+        .product-img {
+            width: 72px;
+            height: 72px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #e8ecf4, #d5dbe8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            flex-shrink: 0;
+        }
+
+        body.dark .product-img {
+            background: linear-gradient(135deg, #252530, #1c1c24);
+        }
+
+        .product-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .product-series {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #888;
+            margin-bottom: 2px;
+        }
+
+        body.dark .product-series {
+            color: #999;
+        }
+
+        .product-name {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .product-spec {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 2px;
+        }
+
+        body.dark .product-spec {
+            color: #aaa;
+        }
+
+        .product-price {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1428a0;
+            letter-spacing: -0.5px;
+        }
+
+        body.dark .product-price {
+            color: #7ba0ff;
+        }
+
+        .badge-new {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #ff3b30;
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        /* === EMPTY STATE === */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #aaa;
+        }
+
+        .empty-state .emoji {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        /* === FOOTER === */
+        .footer {
+            text-align: center;
+            padding: 24px 16px;
+            font-size: 11px;
+            color: #aaa;
+            margin-top: 8px;
+        }
+
+        body.dark .footer {
+            color: #666;
+        }
+
+        /* === ANIMATIONS === */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .product-card {
+            animation: fadeInUp 0.4s ease forwards;
+        }
+
+        .product-card:nth-child(2) { animation-delay: 0.05s; }
+        .product-card:nth-child(3) { animation-delay: 0.1s; }
+        .product-card:nth-child(4) { animation-delay: 0.15s; }
+        .product-card:nth-child(5) { animation-delay: 0.2s; }
+        .product-card:nth-child(6) { animation-delay: 0.25s; }
+        .product-card:nth-child(7) { animation-delay: 0.3s; }
+        .product-card:nth-child(8) { animation-delay: 0.35s; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER ONE UI -->
+        <div class="header">
+            <div class="header-top">
+                <div class="logo">
+                    <span class="samsung">SAMSUNG</span> Galaxy
+                </div>
+                <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle tema">
+                    🌙
+                </button>
+            </div>
+            <div class="search-box">
+                <span>🔍</span>
+                <input type="text" id="searchInput" placeholder="Cari Galaxy..." oninput="filterProducts()">
+            </div>
+        </div>
+
+        <!-- FILTER CHIPS -->
+        <div class="filter-chips" id="filterChips">
+            <button class="chip active" onclick="filterBySeries('all', this)">Semua</button>
+            <button class="chip" onclick="filterBySeries('S', this)">Galaxy S</button>
+            <button class="chip" onclick="filterBySeries('Z', this)">Galaxy Z</button>
+            <button class="chip" onclick="filterBySeries('A', this)">Galaxy A</button>
+            <button class="chip" onclick="filterBySeries('M', this)">Galaxy M</button>
+        </div>
+
+        <!-- STATS BAR -->
+        <div class="stats-bar">
+            <span id="productCount">10 produk</span>
+            <button class="sort-btn" onclick="toggleSort()" id="sortBtn">
+                Harga: Terendah ↑
+            </button>
+        </div>
+
+        <!-- PRODUCT LIST -->
+        <div class="product-list" id="productList">
+            <!-- Di-render oleh JavaScript -->
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            © 2026 Samsung Galaxy Katalog • Harga dapat berubah
+        </div>
+    </div>
+
+    <script>
+        // === DATA PRODUK (Harga per April 2026, estimasi) ===
+        const products = [
+            {
+                id: 1,
+                series: 'S',
+                name: 'Galaxy S26 Ultra',
+                spec: '12/256GB • 200MP',
+                price: 17999000,
+                emoji: '📱',
+                isNew: true
+            },
+            {
+                id: 2,
+                series: 'S',
+                name: 'Galaxy S26+',
+                spec: '12/256GB • 50MP',
+                price: 14499000,
+                emoji: '📱',
+                isNew: true
+            },
+            {
+                id: 3,
+                series: 'S',
+                name: 'Galaxy S26',
+                spec: '8/256GB • 50MP',
+                price: 11999000,
+                emoji: '📱',
+                isNew: false
+            },
+            {
+                id: 4,
+                series: 'S',
+                name: 'Galaxy S25 Ultra',
+                spec: '12/512GB • 200MP',
+                price: 15499000,
+                emoji: '📱',
+                isNew: false
+            },
+            {
+                id: 5,
+                series: 'Z',
+                name: 'Galaxy Z Fold 7',
+                spec: '12/512GB • Foldable',
+                price: 26999000,
+                emoji: '📖',
+                isNew: true
+            },
+            {
+                id: 6,
+                series: 'Z',
+                name: 'Galaxy Z Flip 7',
+                spec: '8/256GB • Flip',
+                price: 14499000,
+                emoji: '📱',
+                isNew: true
+            },
+            {
+                id: 7,
+                series: 'Z',
+                name: 'Galaxy Z Fold 6',
+                spec: '12/512GB • Foldable',
+                price: 20999000,
+                emoji: '📖',
+                isNew: false
+            },
+            {
+                id: 8,
+                series: 'A',
+                name: 'Galaxy A56 5G',
+                spec: '8/256GB • 50MP',
+                price: 5899000,
+                emoji: '📱',
+                isNew: true
+            },
+            {
+                id: 9,
+                series: 'A',
+                name: 'Galaxy A36 5G',
+                spec: '8/128GB • 50MP',
+                price: 4699000,
+                emoji: '📱',
+                isNew: false
+            },
+            {
+                id: 10,
+                series: 'A',
+                name: 'Galaxy A16 5G',
+                spec: '6/128GB • 50MP',
+                price: 3299000,
+                emoji: '📱',
+                isNew: false
+            },
+            {
+                id: 11,
+                series: 'M',
+                name: 'Galaxy M56 5G',
+                spec: '8/128GB • 50MP',
+                price: 4199000,
+                emoji: '📱',
+                isNew: true
+            },
+            {
+                id: 12,
+                series: 'M',
+                name: 'Galaxy M36 5G',
+                spec: '6/128GB • 50MP',
+                price: 3299000,
+                emoji: '📱',
+                isNew: false
+            },
+            {
+                id: 13,
+                series: 'M',
+                name: 'Galaxy M16 5G',
+                spec: '4/128GB • 50MP',
+                price: 2199000,
+                emoji: '📱',
+                isNew: false
+            }
+        ];
+
+        let currentFilter = 'all';
+        let sortAscending = true;
+        let filteredProducts = [...products];
+
+        // === FORMAT RUPIAH ===
+        function formatRupiah(angka) {
+            return 'Rp' + angka.toLocaleString('id-ID');
+        }
+
+        // === RENDER PRODUK ===
+        function renderProducts(list) {
+            const container = document.getElementById('productList');
+            const countEl = document.getElementById('productCount');
+
+            if (list.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="emoji">📭</div>
+                        <p>Produk tidak ditemukan</p>
+                        <p style="font-size:12px;margin-top:4px;">Coba kata kunci lain</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = list.map(product => `
+                    <div class="product-card" onclick="alert('${product.name}\\n${product.spec}\\n${formatRupiah(product.price)}')">
+                        ${product.isNew ? '<span class="badge-new">BARU</span>' : ''}
+                        <div class="product-img">${product.emoji}</div>
+                        <div class="product-info">
+                            <div class="product-series">Galaxy ${product.series}</div>
+                            <div class="product-name">${product.name}</div>
+                            <div class="product-spec">${product.spec}</div>
+                            <div class="product-price">${formatRupiah(product.price)}</div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            countEl.textContent = `${list.length} produk`;
+        }
+
+        // === FILTER BY SERIES ===
+        function filterBySeries(series, chipElement) {
+            currentFilter = series;
+
+            // Update chip aktif
+            document.querySelectorAll('.chip').forEach(chip => chip.classList.remove('active'));
+            chipElement.classList.add('active');
+
+            // Filter produk
+            applyFilters();
+        }
+
+        // === PENCARIAN ===
+        function filterProducts() {
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+
+            filteredProducts = products.filter(product => {
+                // Filter series
+                if (currentFilter !== 'all' && product.series !== currentFilter) {
+                    return false;
+                }
+
+                // Filter search
+                if (searchTerm && !product.name.toLowerCase().includes(searchTerm) &&
+                    !product.spec.toLowerCase().includes(searchTerm)) {
+                    return false;
+                }
+
+                return true;
+            });
+
+            // Sort
+            sortProducts();
+        }
+
+        // === SORT ===
+        function toggleSort() {
+            sortAscending = !sortAscending;
+            const btn = document.getElementById('sortBtn');
+            btn.textContent = sortAscending ? 'Harga: Terendah ↑' : 'Harga: Tertinggi ↓';
+            sortProducts();
+        }
+
+        function sortProducts() {
+            filteredProducts.sort((a, b) => {
+                return sortAscending ? a.price - b.price : b.price - a.price;
+            });
+            renderProducts(filteredProducts);
+        }
+
+        // === THEME TOGGLE ===
+        function toggleTheme() {
+            const body = document.body;
+            const btn = document.querySelector('.theme-toggle');
+            body.classList.toggle('dark');
+
+            if (body.classList.contains('dark')) {
+                btn.textContent = '☀️';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                btn.textContent = '🌙';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        // === LOAD TEMA TERSIMPAN ===
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark');
+                document.querySelector('.theme-toggle').textContent = '☀️';
+            }
+        }
+
+        // === INIT ===
+        function init() {
+            loadTheme();
+            filteredProducts = [...products];
+            sortProducts();
+        }
+
+        init();
+    </script>
+</body>
+</html>
